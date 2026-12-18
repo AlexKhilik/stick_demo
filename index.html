@@ -151,6 +151,12 @@
 		}
 		else {
 			if (location.hostname === "alexkhilik.github.io") {
+                // Keep the game data in sync with the build shown on the page.
+                const archiveUrl = CUSTOM_PARAMETERS.archive_location_filter;
+                CUSTOM_PARAMETERS.archive_location_filter = (path, attempt) => {
+                    const url = archiveUrl(path, attempt);
+                    return url + (url.includes("?") ? "&" : "?") + "build=20261218055628";
+                };
                 EngineLoader.load("canvas", "StickRoll");
             } else {
                 document.getElementById("app-container").textContent = "Only available on alexkhilik.github.io";
@@ -191,5 +197,5 @@
 				});
 		}
 	</script>
- </body>
+ <span id="demo-build" style="position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));z-index:1000;pointer-events:none;user-select:none;background:#102838b3;color:white;padding:3px 6px;border-radius:4px;font:12px monospace">Build 20261218055628</span></body>
 </html>
